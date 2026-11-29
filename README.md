@@ -119,6 +119,7 @@ meta  = Eav93::Sbp.get_meta
 |--------------------|------------------|------------------------------------|
 | `id`               | `string`         | Numeric bank ID from schema        |
 | `name`             | `string`         | Bank name                          |
+| `previousNames`    | `string[]`       | Former bank names, oldest first    |
 | `logo`             | `string \| null` | Logo URL                           |
 | `schema`           | `string \| null` | Deep link schema (`bank1000...`)   |
 | `package`          | `string \| null` | Android package name               |
@@ -126,9 +127,13 @@ meta  = Eav93::Sbp.get_meta
 | `isWebClientActive`| `bool`           | Web payment supported              |
 | `webClientUrl`     | `string \| null` | Web payment URL                    |
 
+## Removed banks
+
+Banks that disappear from the NSPK list are kept in `removedBanks` with their last known data and a `removedAt` timestamp (ISO 8601). They are not returned by `getBanks()` / `getBankById()`; use `getRemovedBanks()` (`get_removed_banks()` in Python/Ruby, `GetRemovedBanks()` in Go). If a bank reappears, it moves back to `banks` together with its `previousNames`.
+
 ## Data updates
 
-Banks data is fetched from NSPK daily at 03:00 UTC via GitHub Actions and committed to `data/banks.json`. Each update is tagged `data-YYYY-MM-DD`.
+Banks data is fetched from NSPK daily at 03:00 UTC via GitHub Actions and committed to `data/banks.json`. A commit (tagged `data-YYYY-MM-DD`) is made only when the data actually changes; `updatedAt` is the time of the last real change. When a bank is renamed, its old name is appended to `previousNames`.
 
 To update manually:
 ```bash

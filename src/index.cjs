@@ -17,9 +17,13 @@ function getBankById(id) {
     return load().banks.find((b) => b.id === id) ?? null;
 }
 
+function getRemovedBanks() {
+    return load().removedBanks ?? [];
+}
+
 function getMeta() {
     const { version, updatedAt } = load();
     return { version, updatedAt };
 }
 
-module.exports = { getBanks, getBankById, getMeta };
+module.exports = { getBanks, getBankById, getRemovedBanks, getMeta };

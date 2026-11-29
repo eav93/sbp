@@ -10,7 +10,7 @@ function load() {
 }
 
 /**
- * @returns {{ id: string, name: string, logo: string|null, schema: string|null, package: string|null, isDrActive: boolean, isWebClientActive: boolean, webClientUrl: string|null }[]}
+ * @returns {{ id: string, name: string, previousNames: string[], logo: string|null, schema: string|null, package: string|null, isDrActive: boolean, isWebClientActive: boolean, webClientUrl: string|null }[]}
  */
 export function getBanks() {
     return load().banks;
@@ -24,6 +24,14 @@ export function getBankById(id) {
 }
 
 /**
+ * Banks no longer listed by NSPK, with their last known data.
+ * @returns {{ id: string, name: string, previousNames: string[], logo: string|null, schema: string|null, package: string|null, isDrActive: boolean, isWebClientActive: boolean, webClientUrl: string|null, removedAt: string }[]}
+ */
+export function getRemovedBanks() {
+    return load().removedBanks ?? [];
+}
+
+/**
  * @returns {{ version: string, updatedAt: string }}
  */
 export function getMeta() {
@@ -31,4 +39,4 @@ export function getMeta() {
     return { version, updatedAt };
 }
 
-export default { getBanks, getBankById, getMeta };
+export default { getBanks, getBankById, getRemovedBanks, getMeta };

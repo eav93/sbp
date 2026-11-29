@@ -38,18 +38,35 @@ class Banks
     {
         $data = self::load();
 
-        return array_map(
-            static fn(array $item) => new Bank(
-                id: $item['id'],
-                name: $item['name'],
-                logo: $item['logo'] ?? null,
-                schema: $item['schema'] ?? null,
-                package: $item['package'] ?? null,
-                isDrActive: $item['isDrActive'] ?? false,
-                isWebClientActive: $item['isWebClientActive'] ?? false,
-                webClientUrl: $item['webClientUrl'] ?? null,
-            ),
-            $data['banks'],
+        return array_map(self::makeBank(...), $data['banks']);
+    }
+
+    /**
+     * Banks that are no longer listed by NSPK, with their last known data and removedAt.
+     *
+     * @return Bank[]
+     * @throws RuntimeException|JsonException
+     */
+    public static function getRemovedBanks(): array
+    {
+        $data = self::load();
+
+        return array_map(self::makeBank(...), $data['removedBanks'] ?? []);
+    }
+
+    private static function makeBank(array $item): Bank
+    {
+        return new Bank(
+            id: $item['id'],
+            name: $item['name'],
+            previousNames: $item['previousNames'] ?? [],
+            logo: $item['logo'] ?? null,
+            schema: $item['schema'] ?? null,
+            package: $item['package'] ?? null,
+            isDrActive: $item['isDrActive'] ?? false,
+            isWebClientActive: $item['isWebClientActive'] ?? false,
+            webClientUrl: $item['webClientUrl'] ?? null,
+            removedAt: $item['removedAt'] ?? null,
         );
     }
 

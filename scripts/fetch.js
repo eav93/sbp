@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
 import tls from 'tls';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
+import { applyHistory } from './history.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SOURCE_URL = 'https://qr.nspk.ru/proxyapp/c2bmembers.json';
@@ -48,11 +49,12 @@ if (!response.ok) {
 }
 
 const raw = await response.json();
+const previous = existsSync(OUTPUT_PATH) ? JSON.parse(readFileSync(OUTPUT_PATH, 'utf8')) : null;
 const data = transform(raw);
+Object.assign(data, applyHistory(previous, data.banks, data.updatedAt));
 
 // updatedAt must reflect when the data actually changed, not when it was fetched.
-const previous = existsSync(OUTPUT_PATH) ? JSON.parse(readFileSync(OUTPUT_PATH, 'utf8')) : null;
-const contentOf = ({ version, banks }) => JSON.stringify({ version, banks });
+const contentOf = ({ version, banks, removedBanks }) => JSON.stringify({ version, banks, removedBanks });
 
 if (previous && contentOf(previous) === contentOf(data)) {
     console.log(`No changes in ${data.banks.length} banks, keeping updatedAt=${previous.updatedAt}`);

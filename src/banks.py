@@ -19,6 +19,8 @@ class Bank:
     is_dr_active: bool
     is_web_client_active: bool
     web_client_url: Optional[str]
+    previous_names: tuple[str, ...] = ()
+    removed_at: Optional[str] = None  # set only for removed banks
 
 
 @dataclass(frozen=True)
@@ -34,20 +36,28 @@ def _load() -> dict:
     return _cache
 
 
+def _make_bank(item: dict) -> Bank:
+    return Bank(
+        id=item["id"],
+        name=item["name"],
+        logo=item.get("logo"),
+        schema=item.get("schema"),
+        package=item.get("package"),
+        is_dr_active=item.get("isDrActive", False),
+        is_web_client_active=item.get("isWebClientActive", False),
+        web_client_url=item.get("webClientUrl"),
+        previous_names=tuple(item.get("previousNames", [])),
+        removed_at=item.get("removedAt"),
+    )
+
+
 def get_banks() -> list[Bank]:
-    return [
-        Bank(
-            id=item["id"],
-            name=item["name"],
-            logo=item.get("logo"),
-            schema=item.get("schema"),
-            package=item.get("package"),
-            is_dr_active=item.get("isDrActive", False),
-            is_web_client_active=item.get("isWebClientActive", False),
-            web_client_url=item.get("webClientUrl"),
-        )
-        for item in _load()["banks"]
-    ]
+    return [_make_bank(item) for item in _load()["banks"]]
+
+
+def get_removed_banks() -> list[Bank]:
+    """Banks no longer listed by NSPK, with their last known data and removed_at."""
+    return [_make_bank(item) for item in _load().get("removedBanks", [])]
 
 
 def get_bank_by_id(bank_id: str) -> Optional[Bank]:

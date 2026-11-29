@@ -15,6 +15,7 @@
   },
   "scripts": {
     "fetch": "node scripts/fetch.js",
+    "test": "node --test scripts/*.test.js",
     "build": "tsc"
   },
   "files": [

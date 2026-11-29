@@ -10,14 +10,21 @@ import (
 var banksJSON []byte
 
 type Bank struct {
-	ID                string  `json:"id"`
-	Name              string  `json:"name"`
-	Logo              *string `json:"logo"`
-	Schema            *string `json:"schema"`
-	Package           *string `json:"package"`
-	IsDrActive        bool    `json:"isDrActive"`
-	IsWebClientActive bool    `json:"isWebClientActive"`
-	WebClientURL      *string `json:"webClientUrl"`
+	ID                string   `json:"id"`
+	Name              string   `json:"name"`
+	PreviousNames     []string `json:"previousNames"`
+	Logo              *string  `json:"logo"`
+	Schema            *string  `json:"schema"`
+	Package           *string  `json:"package"`
+	IsDrActive        bool     `json:"isDrActive"`
+	IsWebClientActive bool     `json:"isWebClientActive"`
+	WebClientURL      *string  `json:"webClientUrl"`
+}
+
+// RemovedBank is a bank that is no longer listed by NSPK, with its last known data.
+type RemovedBank struct {
+	Bank
+	RemovedAt string `json:"removedAt"`
 }
 
 type Meta struct {
@@ -26,9 +33,10 @@ type Meta struct {
 }
 
 type banksData struct {
-	Version   string `json:"version"`
-	UpdatedAt string `json:"updatedAt"`
-	Banks     []Bank `json:"banks"`
+	Version      string        `json:"version"`
+	UpdatedAt    string        `json:"updatedAt"`
+	Banks        []Bank        `json:"banks"`
+	RemovedBanks []RemovedBank `json:"removedBanks"`
 }
 
 var (
@@ -58,6 +66,11 @@ func GetBankByID(id string) *Bank {
 		}
 	}
 	return nil
+}
+
+// GetRemovedBanks returns banks that were removed from the SBP list, oldest removal first.
+func GetRemovedBanks() []RemovedBank {
+	return load().RemovedBanks
 }
 
 func GetMeta() Meta {
