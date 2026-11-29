@@ -1,12 +1,23 @@
 #!/usr/bin/env node
 
-import { writeFileSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
+import tls from 'tls';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SOURCE_URL = 'https://qr.nspk.ru/proxyapp/c2bmembers.json';
 const OUTPUT_PATH = resolve(__dirname, '../data/banks.json');
+// qr.nspk.ru uses a certificate issued by the Russian Trusted Root CA (Ministry of Digital
+// Development), which is not included in Node.js/OS default trust stores.
+// Source: https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt
+// SHA-256: D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31
+const EXTRA_CA_PATH = resolve(__dirname, '../certs/russian_trusted_root_ca.pem');
+
+tls.setDefaultCACertificates([
+    ...tls.getCACertificates('default'),
+    readFileSync(EXTRA_CA_PATH, 'utf8'),
+]);
 
 function extractId(schema) {
     if (!schema) return null;
