@@ -1,6 +1,6 @@
 {
   "name": "@eav93/sbp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "List of Russian SBP (Fast Payment System) member banks",
   "type": "module",
   "main": "./src/index.cjs",
@@ -16,15 +16,27 @@
   "scripts": {
     "fetch": "node scripts/fetch.js",
     "test": "node --test scripts/*.test.js",
-    "build": "tsc"
+    "build": "tsc",
+    "prepublishOnly": "tsc"
   },
   "files": [
     "src/",
     "data/banks.json"
   ],
-  "keywords": ["sbp", "banks", "fast-payment", "russia", "nspk"],
+  "keywords": [
+    "sbp",
+    "banks",
+    "fast-payment",
+    "russia",
+    "nspk"
+  ],
   "license": "MIT",
   "devDependencies": {
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "@types/node": "^22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eav93/sbp.git"
   }
 }

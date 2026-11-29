@@ -2,3 +2,5 @@ node_modules/
 vendor/
 dist/
 .DS_Store
+src/index.d.ts
+src/index.d.ts.map
