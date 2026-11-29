@@ -7,7 +7,7 @@ import { execFileSync } from 'child_process';
 import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { applyHistory } from './history.js';
+import { applyHistory, withManualPreviousNames } from './history.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = 'data/banks.json';
@@ -23,6 +23,8 @@ for (const line of revisions) {
 
 const current = JSON.parse(readFileSync(resolve(ROOT, FILE), 'utf8'));
 Object.assign(current, applyHistory(state, current.banks, current.updatedAt));
+const manual = JSON.parse(readFileSync(resolve(ROOT, 'data/manual-previous-names.json'), 'utf8'));
+current.banks = withManualPreviousNames(current.banks, manual);
 writeFileSync(resolve(ROOT, FILE), JSON.stringify(current, null, 2) + '\n', 'utf8');
 
 const renamed = current.banks.filter((b) => b.previousNames.length);

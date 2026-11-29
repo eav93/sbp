@@ -16,7 +16,10 @@
     {
       "id": "100000000004",
       "name": "Т-Банк",
-      "previousNames": [],
+      "previousNames": [
+        "Тинькофф Банк",
+        "Т-Банк (Тинькофф)"
+      ],
       "logo": "https://qr.nspk.ru/proxyapp/logo/bank100000000004.png",
       "schema": "bank100000000004",
       "package": "com.idamob.tinkoff.android",
@@ -38,7 +41,9 @@
     {
       "id": "100000000008",
       "name": "АЛЬФА-БАНК",
-      "previousNames": [],
+      "previousNames": [
+        "Альфа Банк"
+      ],
       "logo": "https://qr.nspk.ru/proxyapp/logo/bank100000000008.png",
       "schema": "bank100000000008",
       "package": "ru.alfabank.mobile.android",

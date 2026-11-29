@@ -39,3 +39,20 @@ export function applyHistory(previous, banks, now) {
 
     return { banks: nextBanks, removedBanks };
 }
+
+/**
+ * Adds manually curated former names (e.g. from before this repository existed).
+ * They are placed before automatically tracked names; duplicates and the current
+ * name are skipped, so applying this repeatedly is a no-op.
+ *
+ * @param {object[]} banks
+ * @param {Record<string, string[]>} manual  bank id → former names, oldest first
+ */
+export function withManualPreviousNames(banks, manual) {
+    return banks.map((bank) => {
+        const extra = manual[bank.id];
+        if (!extra?.length) return bank;
+        const previousNames = [...new Set([...extra, ...bank.previousNames])].filter((n) => n && n !== bank.name);
+        return { ...bank, previousNames };
+    });
+}

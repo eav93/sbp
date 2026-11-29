@@ -4,11 +4,12 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
 import tls from 'tls';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { applyHistory } from './history.js';
+import { applyHistory, withManualPreviousNames } from './history.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SOURCE_URL = 'https://qr.nspk.ru/proxyapp/c2bmembers.json';
 const OUTPUT_PATH = resolve(__dirname, '../data/banks.json');
+const MANUAL_NAMES_PATH = resolve(__dirname, '../data/manual-previous-names.json');
 // qr.nspk.ru uses a certificate issued by the Russian Trusted Root CA (Ministry of Digital
 // Development), which is not included in Node.js/OS default trust stores.
 // Source: https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt
@@ -52,6 +53,7 @@ const raw = await response.json();
 const previous = existsSync(OUTPUT_PATH) ? JSON.parse(readFileSync(OUTPUT_PATH, 'utf8')) : null;
 const data = transform(raw);
 Object.assign(data, applyHistory(previous, data.banks, data.updatedAt));
+data.banks = withManualPreviousNames(data.banks, JSON.parse(readFileSync(MANUAL_NAMES_PATH, 'utf8')));
 
 // updatedAt must reflect when the data actually changed, not when it was fetched.
 const contentOf = ({ version, banks, removedBanks }) => JSON.stringify({ version, banks, removedBanks });
