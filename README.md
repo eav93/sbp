@@ -133,7 +133,7 @@ Banks that disappear from the NSPK list are kept in `removedBanks` with their la
 
 ## Data updates
 
-Banks data is fetched from NSPK daily at 03:00 UTC via GitHub Actions and committed to `data/banks.json`. A commit (tagged `data-YYYY-MM-DD`) is made only when the data actually changes; `updatedAt` is the time of the last real change. When a bank is renamed, its old name is appended to `previousNames`. Names from before automatic tracking can be added manually in `data/manual-previous-names.json`.
+Banks data is fetched from NSPK daily at 03:00 UTC via GitHub Actions and committed to `data/banks.json`. A commit (tagged `data-YYYY-MM-DD`) is made only when the data actually changes; `updatedAt` is the time of the last real change. Each such update is also published to npm as a new patch version. When a bank is renamed, its old name is appended to `previousNames`. Names from before automatic tracking can be added manually in `data/manual-previous-names.json`.
 
 To update manually:
 ```bash
