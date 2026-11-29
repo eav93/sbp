@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { readFileSync, writeFileSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import tls from 'tls';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
@@ -50,5 +50,13 @@ if (!response.ok) {
 const raw = await response.json();
 const data = transform(raw);
 
-writeFileSync(OUTPUT_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
-console.log(`Updated ${data.banks.length} banks → ${OUTPUT_PATH}`);
+// updatedAt must reflect when the data actually changed, not when it was fetched.
+const previous = existsSync(OUTPUT_PATH) ? JSON.parse(readFileSync(OUTPUT_PATH, 'utf8')) : null;
+const contentOf = ({ version, banks }) => JSON.stringify({ version, banks });
+
+if (previous && contentOf(previous) === contentOf(data)) {
+    console.log(`No changes in ${data.banks.length} banks, keeping updatedAt=${previous.updatedAt}`);
+} else {
+    writeFileSync(OUTPUT_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
+    console.log(`Updated ${data.banks.length} banks → ${OUTPUT_PATH}`);
+}
