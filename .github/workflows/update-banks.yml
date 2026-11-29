@@ -6,19 +6,21 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  id-token: write  # npm Trusted Publishing (OIDC), no NPM_TOKEN needed
+  contents: read
 
 jobs:
   update:
     runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@v6
 
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Fetch banks data
         run: node scripts/fetch.js
@@ -40,10 +42,29 @@ jobs:
           git tag "data-$DATE"
           git push
           git push origin "data-$DATE"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: update
+    if: needs.update.outputs.sha != ''
+    runs-on: ubuntu-26.04
+    # The npm environment only allows deployments from main; npm Trusted Publishing
+    # is bound to this repository, workflow file and environment.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write  # npm Trusted Publishing (OIDC), no NPM_TOKEN needed
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.update.outputs.sha }}
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Publish to npm
-        if: steps.commit.outputs.changed == 'true'
         run: |
           npm install -g npm@latest  # Trusted Publishing needs npm >= 11.5.1
           npm ci
