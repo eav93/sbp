@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-11-29T07:46:40.516Z",
+  "updatedAt": "2026-12-01T20:31:27.329Z",
   "banks": [
     {
       "id": "100000000111",
@@ -405,8 +405,8 @@
       "schema": "bank100000000146",
       "package": "com.bifit.mobile.citizen.kbnk",
       "isDrActive": false,
-      "isWebClientActive": false,
-      "webClientUrl": null
+      "isWebClientActive": true,
+      "webClientUrl": "https://my.k-bnk.ru/sbp/c2b"
     },
     {
       "id": "100000000069",
