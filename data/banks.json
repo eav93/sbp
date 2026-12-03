@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-01T20:31:27.329Z",
+  "updatedAt": "2026-12-03T01:42:48.339Z",
   "banks": [
     {
       "id": "100000000111",
@@ -1312,7 +1312,7 @@
       "logo": "https://qr.nspk.ru/proxyapp/logo/bank100000000031.png",
       "schema": "bank100000000031",
       "package": "cb.ibank",
-      "isDrActive": false,
+      "isDrActive": true,
       "isWebClientActive": true,
       "webClientUrl": "https://www.ub.ltd/pjpmt429"
     },
