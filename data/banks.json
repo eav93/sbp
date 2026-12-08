@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-03T01:42:48.339Z",
+  "updatedAt": "2026-12-08T13:58:47.624Z",
   "banks": [
     {
       "id": "100000000111",
@@ -1988,8 +1988,8 @@
       "schema": "bank100000000306",
       "package": null,
       "isDrActive": false,
-      "isWebClientActive": false,
-      "webClientUrl": null
+      "isWebClientActive": true,
+      "webClientUrl": "https://sbp.rbspayment.ru/atlas_sbp/payments/qr"
     },
     {
       "id": "100000000254",
