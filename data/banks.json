@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-08T13:58:47.624Z",
+  "updatedAt": "2026-12-10T17:46:29.812Z",
   "banks": [
     {
       "id": "100000000111",
@@ -1663,8 +1663,10 @@
     },
     {
       "id": "100000000278",
-      "name": "ФИНСТАР БАНК",
-      "previousNames": [],
+      "name": "ФИНКОРП БАНК",
+      "previousNames": [
+        "ФИНСТАР БАНК"
+      ],
       "logo": "https://qr.nspk.ru/proxyapp/logo/bank100000000278.png",
       "schema": "bank100000000278",
       "package": "ru.ftc.faktura.siab",
