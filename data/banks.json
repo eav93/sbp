@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-10T17:46:29.812Z",
+  "updatedAt": "2026-12-11T19:04:10.192Z",
   "banks": [
     {
       "id": "100000000111",
@@ -307,7 +307,7 @@
       "package": "ru.akbars.mobile",
       "isDrActive": true,
       "isWebClientActive": true,
-      "webClientUrl": "https://online.akbars.ru/payments/sbp"
+      "webClientUrl": "https://abb-pay.com/payments/sbp"
     },
     {
       "id": "100000000098",
