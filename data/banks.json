@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-23T09:38:06.862Z",
+  "updatedAt": "2026-12-24T09:53:58.863Z",
   "banks": [
     {
       "id": "100000000111",
@@ -2185,6 +2185,28 @@
       "isDrActive": false,
       "isWebClientActive": true,
       "webClientUrl": "https://app.olabank.ru/qr"
+    },
+    {
+      "id": "100000000279",
+      "name": "Свой Банк",
+      "previousNames": [],
+      "logo": "https://qr.nspk.ru/proxyapp/logo/bank100000000279.png",
+      "schema": "bank100000000279",
+      "package": null,
+      "isDrActive": false,
+      "isWebClientActive": false,
+      "webClientUrl": null
+    },
+    {
+      "id": "100000000302",
+      "name": "СМЛТ Банк (Самолет Банк)",
+      "previousNames": [],
+      "logo": "https://qr.nspk.ru/proxyapp/logo/bank100000000302.png",
+      "schema": "bank100000000302",
+      "package": null,
+      "isDrActive": false,
+      "isWebClientActive": false,
+      "webClientUrl": null
     }
   ],
   "removedBanks": [
